@@ -1,0 +1,27 @@
+---
+config:
+  theme: redux-color
+  look: neo
+---
+classDiagram
+    class Agenda
+
+    class Memoria
+    class Arquivos
+    class BancoDeDados
+
+    class Operacoes {
+        <<interface>>
+        + criarContato() void
+        + consultarContato() void
+        + atualizarContato() void
+        + apagarContato() void
+    }
+
+    Agenda o-- Memoria
+    Agenda o-- Arquivos
+    Agenda o-- BancoDeDados
+
+    Memoria ..|> Operacoes
+    Arquivos ..|> Operacoes
+    BancoDeDados ..|> Operacoes
